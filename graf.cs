@@ -180,6 +180,59 @@ namespace liste_2026_3_9a
             // ispis rezultata
             return rez;
         }
+
+        public string Dijkstra(int poc)
+        {
+            string rezd = "";
+            int[] T1 = new int[Cvor.Length];
+            int[] P = new int[Cvor.Length];
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                T1[i] = 99;
+                P[i] = 0;
+            }
+            T1[poc] = 0;
+
+            foreach (grana g in grane[poc])
+            {
+                if (T1[poc] + g.tezina < T1[g.cvor])
+                {
+                    T1[g.cvor] = T1[poc] + g.tezina;
+                }
+            }
+            P[poc] = 1;
+
+            while (P.Min() < 1)
+            {
+                //nulabilni integer da bi mi bilo lakse da nadjem minimum
+                int?[] neposeceni = new int?[Cvor.Length];
+                int minnep= 99;
+                for (int i = 0; i < Cvor.Length; i++)
+                {
+                    if (P[i] == 0)
+                    {
+                        neposeceni[i] = T1[i];
+                        if (neposeceni[i] < minnep)
+                        {
+                            minnep = i;
+                        }
+                    }
+                }
+                foreach (grana g in grane[minnep])
+                { 
+                    if(g.tezina + T1[minnep] < T1[g.cvor])
+                    {
+                        T1[g.cvor] = g.tezina + T1[minnep];
+                    }
+                }
+                P[minnep] = 1;
+            }
+            for(int i = 0; i < Cvor.Length; i++)
+            {
+                rezd += $"Cvor {i} {Cvor[i]} Tezina {T1[i]}\n";
+            }
+            return rezd;
+        }
         public void Kruskal()
         {
             List<grana_t> svi = new List<grana_t>();
