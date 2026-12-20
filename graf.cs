@@ -233,6 +233,49 @@ namespace liste_2026_3_9a
             }
             return rezd;
         }
+        public void Prim(int poc)
+        {
+            
+            int[] P = new int[Cvor.Length];
+            for (int i = 0; i < Cvor.Length; i++)
+            {
+                P[i] = 0;
+            }
+            P[poc] = 1;
+            List<grana_t> resenje = new List<grana_t>();
+            while (resenje.Count < Cvor.Length - 1)
+            {
+                
+                grana_t min = null;
+                for (int i = 0; i < Cvor.Length; i++)
+                {
+                    if (P[i] == 1)
+                    {
+                        foreach (grana g in grane[i])
+                        {
+                            if ((P[g.cvor] == 0) && ((min == null) || (g.tezina < min.w)))
+                            {
+                                min = new grana_t();
+                                min.from = i;
+                                min.to = g.cvor;
+                                min.w = g.tezina;
+                            }
+                        }
+                    }
+                }
+                resenje.Add(min);
+                P[min.to] = 1;
+            }
+            int ukupno = 0;
+            Console.WriteLine("Resenje");
+            foreach (grana_t g in resenje)
+            {
+                Console.WriteLine($"Grana " + Cvor[g.from] + " - " + Cvor[g.to] + " Tezina:" + g.w.ToString());
+                ukupno += g.w;
+            }
+            Console.WriteLine($"Ukupna tezina: {ukupno}");
+        }
+
         public void Kruskal()
         {
             List<grana_t> svi = new List<grana_t>();

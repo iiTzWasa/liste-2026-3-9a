@@ -27,6 +27,7 @@ namespace liste_2026_3_9a
                 Console.WriteLine("9. Belman Ford ");
                 Console.WriteLine("10. Kruskal ");
                 Console.WriteLine("11. Dijkstra ");
+                Console.WriteLine("12. Prim ");
                 Console.WriteLine("0. Kraj ");
                 izbor = Convert.ToInt32(Console.ReadLine());
                 switch (izbor)
@@ -73,6 +74,14 @@ namespace liste_2026_3_9a
                         int Poc1 = Convert.ToInt32(Console.ReadLine());
                         string rez1 = Prvi.Dijkstra(Poc1);
                         Console.WriteLine(rez1);
+                        break;
+                    case 12:
+                        if (Prvi != null)
+                        {
+                            Console.WriteLine("Unesite pocetni cvor");
+                            int Poc2 = Convert.ToInt32(Console.ReadLine());
+                            Prvi.Prim(Poc2);
+                        }
                         break;
                     default:
                         break;
